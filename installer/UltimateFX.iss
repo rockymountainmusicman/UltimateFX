@@ -36,6 +36,11 @@ Type: filesandordirs; Name: "{commoncf64}\VST3\{#MyVst3}"
 
 [Files]
 Source: "dist\VST3\{#MyVst3}\*"; DestDir: "{commoncf64}\VST3\uFx Audio\{#MyVst3}"; Flags: recursesubdirs createallsubdirs ignoreversion
+; one uninstaller for all uFx Audio products: the newest version stays, and it goes with the last product
+Source: "installer\uninstaller\windows\Output\uFx Uninstaller.exe"; DestDir: "{commonpf64}\uFx Audio"; Flags: sharedfile uninsnosharedfileprompt
+
+[Icons]
+Name: "{commonprograms}\uFx Audio\uFx Uninstaller"; Filename: "{commonpf64}\uFx Audio\uFx Uninstaller.exe"; Comment: "Remove uFx Audio products"; Flags: uninsneveruninstall
 
 [Code]
 // An installed version that lives in another folder (from before the uFx Audio folder) is uninstalled first.
@@ -51,4 +56,16 @@ begin
      and RegQueryStringValue(HKA, Key, 'UninstallString', Uninstaller) then
     if not Exec(RemoveQuotes(Uninstaller), '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART', '', SW_HIDE, ewWaitUntilTerminated, Code) then
       Log('The earlier version could not be uninstalled: ' + SysErrorMessage(Code));
+end;
+
+// uFx Uninstaller is shared by all uFx Audio products. Windows counts them, and takes the program away with the last one; its Start
+// menu entry goes here.
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+begin
+  if (CurUninstallStep = usPostUninstall) and not FileExists(ExpandConstant('{commonpf64}\uFx Audio\uFx Uninstaller.exe')) then
+  begin
+    DeleteFile(ExpandConstant('{commonprograms}\uFx Audio\uFx Uninstaller.lnk'));
+    RemoveDir(ExpandConstant('{commonprograms}\uFx Audio'));
+    RemoveDir(ExpandConstant('{commonpf64}\uFx Audio'));
+  end;
 end;

@@ -52,6 +52,8 @@ jobs:
         shell: pwsh
         run: |
           choco install innosetup -y --no-progress
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\uninstaller\windows\uFxUninstaller.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           New-Item -ItemType Directory -Force dist | Out-Null
           Copy-Item -Recurse build/UltimateFX_artefacts/Release/VST3 dist/VST3
           $version = (Select-String -Path CMakeLists.txt -Pattern '^project\(UltimateFX VERSION ([0-9.]+)').Matches[0].Groups[1].Value
