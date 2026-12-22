@@ -47,7 +47,7 @@ manufacturer's names, logos or faceplates are used.
 
 ## Build
 
-You need CMake 3.22 or later and a C++20 compiler (Visual Studio 2022 on Windows, Xcode on a Mac). JUCE 8.0.4 is
+You need CMake 3.22 or later and a C++20 compiler (Visual Studio 2022 on Windows, Xcode on a Mac). JUCE 8.0.12 is
 downloaded during configure.
 
 ```
