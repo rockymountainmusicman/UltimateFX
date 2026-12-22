@@ -1,0 +1,8 @@
+build/
+dist/
+installer/Output/
+.vs/
+.vscode/
+out/
+CMakeSettings.json
+*.user
