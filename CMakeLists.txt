@@ -20,7 +20,7 @@ FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.
 FetchContent_MakeAvailable(JUCE)
 
 juce_add_plugin(UltimateFX
-    COMPANY_NAME "uFx Audio"
+    COMPANY_NAME "Umberfield Audio"
     PLUGIN_MANUFACTURER_CODE Ufxa
     PLUGIN_CODE Ulfx
     FORMATS VST3 AU

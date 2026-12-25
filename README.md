@@ -1,4 +1,4 @@
-# UltimateFX by uFx Audio
+# UltimateFX by Umberfield Audio
 
 UltimateFX is one effects plugin with 13 machines: digital reverbs and a plate, delays with sweep and hold, a multi-voice
 pitch shifter, a four-button spatial chorus and a sonic enhancer. Each machine has its own programs and shows only the
@@ -7,7 +7,7 @@ controls it has. A green display names the machine, the program and the last con
 The same engine (`Source/dsp/UltimateEngine.h`) and face (`Source/UltimateFace.h`) also run inside the Modular DAW
 editions (an insert or rack unit) and inside The Workshop, so a setting sounds the same in all three.
 
-The names are uFx Audio originals. The machines are modelled on the behaviour of classic studio units, and no
+The names are Umberfield Audio originals. The machines are modelled on the behaviour of classic studio units, and no
 manufacturer's names, logos or faceplates are used.
 
 ## The machines
@@ -64,10 +64,10 @@ and level, the enhancer's bands, and the vintage bandwidth.
 
 Every push builds all three on GitHub. Open the run under **Actions** and download from its artifacts:
 
-- **UltimateFX-Windows** (from *Build*): run `UltimateFX-Setup.exe`. The VST3 goes to `C:\Program Files\Common Files\VST3\uFx Audio`.
-  A copy from before the uFx Audio folder is removed. The bare VST3 is in the download too.
+- **UltimateFX-Windows** (from *Build*): run `UltimateFX-Setup.exe`. The VST3 goes to `C:\Program Files\Common Files\VST3\Umberfield Audio`.
+  A copy from before the Umberfield Audio folder is removed. The bare VST3 is in the download too.
 - **UltimateFX-Mac** (from *Build Mac*): open `UltimateFX-Mac.pkg`, for Intel and Apple Silicon, macOS 11 or later. It installs the VST3, the Audio
   Unit (Logic, GarageBand). It is not signed with an Apple developer account, so the first time macOS
   blocks it: open *System Settings > Privacy & Security* and click *Open Anyway*.
-- **UltimateFX-Linux** (from *Build*): unpack `UltimateFX-Linux.tar.gz` and run `./install.sh`. The VST3 goes to `~/.vst3/uFx Audio`.
+- **UltimateFX-Linux** (from *Build*): unpack `UltimateFX-Linux.tar.gz` and run `./install.sh`. The VST3 goes to `~/.vst3/Umberfield Audio`.
   `./install.sh --uninstall` removes it. Built on Ubuntu 24.04 (needs glibc 2.39 or later).
