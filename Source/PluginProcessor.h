@@ -4,13 +4,14 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "dsp/UltimateEngine.h"
 #include "UltimateFace.h"
+#include "bookends/Bookends.h"
 
 class UltimateFXProcessor final : public juce::AudioProcessor
 {
 public:
     UltimateFXProcessor();
 
-    void prepareToPlay (double sampleRate, int) override { pull(); engine.prepare (sampleRate); }
+    void prepareToPlay (double sampleRate, int) override { bookends.prepare (sampleRate); pull(); engine.prepare (sampleRate); }
     void releaseResources() override {}
     bool isBusesLayoutSupported (const BusesLayout& l) const override
     {
@@ -35,6 +36,7 @@ public:
 
     ufx::Processor engine;
     juce::AudioProcessorValueTreeState state;
+    umberfield::Bookends bookends { *this, state };   // the pedal's booster and Fetzer Valve, around the whole plugin
     std::array<juce::RangedAudioParameter*, ufx::kParams> params {};
 
     // the host parameters onto the engine (each block)

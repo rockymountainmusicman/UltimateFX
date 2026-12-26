@@ -1,4 +1,5 @@
 #include "PluginProcessor.h"
+#include "bookends/BookendsStrip.h"
 
 juce::AudioProcessorValueTreeState::ParameterLayout UltimateFXProcessor::layout()
 {
@@ -30,7 +31,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout UltimateFXProcessor::layout(
 UltimateFXProcessor::UltimateFXProcessor()
     : AudioProcessor (BusesProperties().withInput ("Input", juce::AudioChannelSet::stereo(), true)
                                        .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
-      state (*this, nullptr, "UltimateFX", layout())
+      state (*this, nullptr, "UltimateFX", umberfield::Bookends::with (layout()))
 {
     for (int i = 0; i < ufx::kParams; ++i) params[(size_t) i] = state.getParameter (ufx::paramInfo()[(size_t) i].id);
     // the first machine's own starting settings
@@ -41,6 +42,7 @@ UltimateFXProcessor::UltimateFXProcessor()
 
 void UltimateFXProcessor::processBlock (juce::AudioBuffer<float>& b, juce::MidiBuffer&)
 {
+    const auto bookended = bookends.around (b);
     juce::ScopedNoDenormals noDenormals;
     pull();
     const int n = b.getNumSamples();
@@ -63,6 +65,7 @@ void UltimateFXProcessor::getStateInformation (juce::MemoryBlock& dest)
 }
 void UltimateFXProcessor::setStateInformation (const void* data, int size)
 {
+    bookends.off();   // songs from before Bookends open without it
     if (auto x = getXmlFromBinary (data, size)) if (x->hasTagName (state.state.getType())) state.replaceState (juce::ValueTree::fromXml (*x));
 }
 
@@ -106,4 +109,4 @@ struct UltimateEditor final : juce::AudioProcessorEditor
 };
 }
 
-juce::AudioProcessorEditor* UltimateFXProcessor::createEditor() { return new UltimateEditor (*this); }
+juce::AudioProcessorEditor* UltimateFXProcessor::createEditor() { return umberfield::withBookends (new UltimateEditor (*this), state); }
